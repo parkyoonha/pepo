@@ -1,0 +1,1750 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: var(--background);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background Gradient Mesh */
+.app-container::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background-image:
+    radial-gradient(ellipse 50% 50% at -10% -20%, rgba(147, 51, 234, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 110% 40%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+}
+
+/* Header */
+.app-header {
+  background-color: rgba(9, 9, 11, 0.8);
+  backdrop-filter: blur(24px);
+  color: var(--foreground);
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+/* Header Content */
+.header-content {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Header Back Button */
+.header-back-button {
+  background: transparent;
+  border: none;
+  color: rgb(161, 161, 170);
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.header-back-button:hover {
+  color: white;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.header-back-button:active {
+  transform: scale(0.95);
+}
+
+/* Header Status Dot */
+.header-status-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: rgb(34, 197, 94);
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+  flex-shrink: 0;
+  margin: 0 0.5rem;
+}
+
+/* Header Title Container */
+.header-title-container {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Header Title Display */
+.header-title-display {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+}
+
+/* Header Title Text */
+.header-title-text {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Header Title Editable */
+.header-title-editable {
+  transition: all 0.15s ease;
+  border-radius: 0.375rem;
+  padding: 0.25rem 0.5rem;
+  margin: -0.25rem -0.5rem;
+}
+
+.header-title-editable:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Header Title Input Wrapper */
+.header-title-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 400px;
+}
+
+/* Header Title Input */
+.header-title-input {
+  flex: 1;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.5rem;
+  padding: 0.625rem 3rem 0.625rem 0.875rem;
+  color: rgb(228, 228, 231);
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.15s ease;
+  width: 100%;
+}
+
+.header-title-input:focus {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Header Title Save Icon */
+.header-title-save-icon {
+  position: absolute;
+  right: 0.625rem;
+  background-color: transparent;
+  border: none;
+  color: rgb(134, 239, 172);
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.header-title-save-icon:hover {
+  background-color: rgba(34, 197, 94, 0.2);
+  color: rgb(74, 222, 128);
+}
+
+.header-title-save-icon:active {
+  transform: scale(0.95);
+}
+
+/* Header Edit Icon Button */
+.header-edit-icon-button {
+  background-color: transparent;
+  border: none;
+  color: rgb(161, 161, 170);
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.header-edit-icon-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: rgb(228, 228, 231);
+}
+
+.header-edit-icon-button:active {
+  transform: scale(0.95);
+}
+
+/* Tab Bar */
+.tab-bar {
+  position: relative;
+  background-color: rgba(9, 9, 11, 0.8);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  z-index: 30;
+}
+
+.tab-list {
+  display: flex;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.tab-item {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: rgb(161, 161, 170);
+  padding: 1rem 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.tab-item.active {
+  color: rgb(228, 228, 231);
+  font-weight: 600;
+}
+
+.tab-item:hover {
+  color: rgb(228, 228, 231);
+}
+
+.tab-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 1.5rem;
+  width: calc((100% - 3rem) / 3);
+  height: 2px;
+  background-color: white;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Loading */
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+/* Memo List Container */
+.memo-list-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: transparent;
+}
+
+.memo-list-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.memo-list-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.memo-list-container::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border-radius: 3px;
+}
+
+.memo-list-container::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+/* Parent Memo Wrapper */
+.parent-memo-wrapper {
+  max-width: 800px;
+  margin: 0 auto 1rem auto;
+}
+
+/* Memo Section */
+.memo-section {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.memo-section + .memo-section {
+  margin-top: 2rem;
+}
+
+/* Memo Room Tab Section */
+.memo-room-tab-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.memo-room-tab-section > .empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+.memo-room-tab-section > .memo-room-container {
+  width: 100%;
+}
+
+/* Memo Room Section - 상단 고정 */
+.memo-room-section {
+  height: auto;
+  min-height: auto;
+  max-height: auto;
+  flex-shrink: 0;
+  overflow: visible;
+  padding: 0; /* 패딩 제거 */
+  background: linear-gradient(to bottom, rgba(9, 9, 11, 0.95) 0%, rgba(9, 9, 11, 0.8) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* 스크롤바 숨김 (Webkit 브라우저) */
+.memo-room-section::-webkit-scrollbar {
+  display: none;
+}
+
+/* Memo Room Container - 단일 카드 컨테이너 */
+.memo-room-container {
+  width: 100%; /* 화면 꽉 차게 */
+  margin: 0;
+}
+
+/* Memo Room 고정 카드 래퍼 */
+.memo-room-fixed-card {
+  position: relative;
+  width: 100%;
+}
+
+/* Memo Room 고정 보더 카드 */
+.memo-room-fixed-border {
+  background-color: rgba(24, 24, 27, 0.6);
+  backdrop-filter: blur(12px);
+  padding: 0;
+  border-radius: 0; /* radius 제거 */
+  border: none; /* 좌우 보더 제거 */
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  position: relative;
+  cursor: pointer;
+}
+
+.memo-room-fixed-border:hover {
+  background-color: rgba(24, 24, 27, 0.8);
+  border-top-color: rgba(255, 255, 255, 0.25);
+  border-bottom-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Memo Room 스크롤 가능한 내부 콘텐츠 */
+.memo-room-scroll-content {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  gap: 1.5rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+  margin-right: 3rem; /* 점세개 메뉴 공간 확보 */
+  padding: 1.4rem 1.5rem;
+  scroll-padding-left: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.memo-room-scroll-content::-webkit-scrollbar {
+  display: none;
+}
+
+/* Memo Room 개별 아이템 */
+.memo-room-scroll-item {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* Memo Room 텍스트 */
+.memo-room-scroll-item .memo-content {
+  line-height: 1.3;
+  margin: 0 0 1rem 0;
+  padding-left: 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgb(228, 228, 231);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Memo Room 하단 행 (프리뷰-시간-개수) */
+.memo-room-scroll-item .memo-room-bottom-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.2rem;
+  padding-left: 1rem;
+}
+
+/* Memo Room 하위 메모 미리보기 */
+.memo-room-scroll-item .latest-child-preview {
+  font-size: 0.75rem;
+  margin: 0;
+  color: rgb(161, 161, 170);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-height: 2cm; /* 최대 2cm */
+  flex: 0 1 auto;
+  max-width: 60%;
+}
+
+/* Memo Room 시간 */
+.memo-room-scroll-item .memo-time {
+  font-size: 0.625rem;
+  color: rgb(113, 113, 122);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+/* Memo Room 메모 수 */
+.memo-room-scroll-item .memo-count {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.625rem;
+  color: rgb(161, 161, 170);
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.375rem;
+  flex-shrink: 0;
+}
+
+/* Memo Room 우측 점세개 버튼 */
+.memo-room-options-button {
+  position: absolute;
+  right: 1.5rem;
+  top: 0.75rem;
+  background: transparent;
+  border: none;
+  color: rgb(161, 161, 170);
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 0.375rem;
+  transition: all 0.15s ease;
+  z-index: 10;
+}
+
+.memo-room-options-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.memo-room-options-button:active {
+  transform: scale(0.95);
+}
+
+/* Memo Room 옵션 메뉴 (하단 가로 배치) */
+.memo-room-options-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  animation: slideDown 0.2s ease-out;
+}
+
+.memo-room-options-item {
+  flex: 1;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgb(228, 228, 231);
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.memo-room-options-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+.memo-room-options-item:active {
+  transform: translateY(0);
+}
+
+.memo-room-options-item svg {
+  flex-shrink: 0;
+  color: rgb(161, 161, 170);
+}
+
+.memo-room-options-item.memo-room-options-delete {
+  color: rgb(248, 113, 113);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.memo-room-options-item.memo-room-options-delete svg {
+  color: rgb(248, 113, 113);
+}
+
+.memo-room-options-item.memo-room-options-delete:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+/* Normal Memo Section - 하단 고정 */
+.memo-normal-section {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+  padding-bottom: 7rem;
+  position: relative;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; /* Firefox 스크롤바 숨김 */
+  -ms-overflow-style: none; /* IE/Edge 스크롤바 숨김 */
+}
+
+/* 스크롤바 숨김 (Webkit 브라우저) */
+.memo-normal-section::-webkit-scrollbar {
+  display: none;
+}
+
+/* Normal Memo Container - 블러 효과 적용 */
+.memo-normal-container {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  position: relative;
+}
+
+/* 일반메모 블러 효과 - 오래된 메모부터 블러 */
+.memo-normal-container .memo-item {
+  transition: filter 0.3s ease;
+}
+
+/* 블러 그라데이션 오버레이 */
+.memo-normal-section::before {
+  content: '';
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(to bottom, rgba(9, 9, 11, 0.8) 0%, transparent 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Memo Section Header */
+.memo-section-header {
+  padding: 0 0 0.75rem 0;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.memo-section-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgb(161, 161, 170);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+  padding-left: 0.2cm;
+}
+
+/* Memo List */
+.memo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Empty State */
+.empty-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  padding: 5rem 0;
+}
+
+/* Date Separator */
+.date-separator {
+  text-align: center;
+  margin: 0.5rem 0;
+  color: rgb(161, 161, 170);
+  font-size: 0.625rem;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+/* Date Group Container */
+.memo-normal-container > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+/* Memo Item */
+.memo-item {
+  display: flex;
+  flex-direction: column; /* Stack children vertically */
+  align-items: flex-end; /* Align children to the right */
+  animation: slideIn 0.2s ease-out;
+  position: relative;
+  width: 100%;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Memo Bubble */
+.memo-bubble {
+  background-color: rgba(24, 24, 27, 0.6);
+  backdrop-filter: blur(12px);
+  color: var(--foreground);
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  max-width: 100%;
+  width: 100%;
+  word-wrap: break-word;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.2s ease;
+}
+
+.memo-bubble:hover {
+  background-color: rgba(24, 24, 27, 0.8);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.memo-bubble[style*="cursor: pointer"]:active {
+  transform: scale(0.98);
+}
+
+/* Memo Options Button */
+.memo-options-button {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background: transparent;
+  border: none;
+  color: rgb(161, 161, 170);
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 0.375rem;
+  transition: all 0.15s ease;
+  z-index: 10;
+  opacity: 0;
+}
+
+.memo-bubble:hover .memo-options-button {
+  opacity: 1;
+}
+
+.memo-options-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+/* Memo Options Menu - Horizontal (하단 가로 배치) */
+.memo-options-menu-horizontal {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.memo-options-item-horizontal {
+  flex: 1;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgb(228, 228, 231);
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.memo-options-item-horizontal:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+.memo-options-item-horizontal:active {
+  transform: translateY(0);
+}
+
+.memo-options-item-horizontal svg {
+  flex-shrink: 0;
+  color: rgb(161, 161, 170);
+}
+
+.memo-options-item-horizontal.memo-options-delete {
+  color: rgb(248, 113, 113);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.memo-options-item-horizontal.memo-options-delete svg {
+  color: rgb(248, 113, 113);
+}
+
+.memo-options-item-horizontal.memo-options-delete:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+/* Memo Edit Container */
+.memo-edit-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.memo-edit-input {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.5rem;
+  padding: 0.625rem 0.75rem;
+  color: rgb(228, 228, 231);
+  font-size: 0.875rem;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.15s ease;
+}
+
+.memo-edit-input:focus {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.memo-edit-buttons {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.memo-edit-save,
+.memo-edit-cancel {
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: none;
+}
+
+.memo-edit-save {
+  background-color: white;
+  color: black;
+}
+
+.memo-edit-save:hover {
+  background-color: rgb(228, 228, 231);
+}
+
+.memo-edit-cancel {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: rgb(228, 228, 231);
+}
+
+.memo-edit-cancel:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.memo-content {
+  margin: 0;
+  padding-left: 0.2cm;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  font-weight: 500;
+  color: rgb(228, 228, 231);
+  position: relative;
+}
+
+.memo-time {
+  margin-top: -0.4rem;
+  font-size: 0.625rem;
+  color: rgb(113, 113, 122);
+  display: block;
+  text-align: right;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+  padding-left: 0.2cm;
+}
+
+/* Input Form */
+.memo-input-form {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1rem 1.5rem;
+  padding-bottom: 1.5rem;
+  z-index: 50;
+  background: linear-gradient(to top, rgb(9, 9, 11) 0%, rgba(9, 9, 11, 0.9) 50%, transparent 100%);
+}
+
+/* File Preview */
+.file-preview {
+  position: relative;
+  display: inline-block;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: rgba(24, 24, 27, 0.6);
+}
+
+.file-preview-img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  display: block;
+}
+
+.file-preview-placeholder {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  color: rgb(161, 161, 170);
+  font-size: 0.625rem;
+  text-align: center;
+  word-break: break-all;
+}
+
+.file-preview-remove {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.7);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 1.25rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.file-preview-remove:hover {
+  background-color: rgba(239, 68, 68, 0.9);
+  transform: scale(1.1);
+}
+
+/* Attach Button */
+.attach-button {
+  background-color: transparent;
+  border: none;
+  color: rgb(161, 161, 170);
+  padding: 0.25rem;
+  margin-right: 0.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border-radius: 0.375rem;
+  position: relative;
+}
+
+.attach-button:hover {
+  color: white;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* File Menu */
+.file-menu {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  margin-bottom: 0.75rem;
+  background-color: rgba(24, 24, 27, 0.95);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem;
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  animation: menuSlideUp 0.2s ease-out;
+  z-index: 100;
+  min-width: 150px;
+}
+
+@keyframes menuSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.file-menu-item {
+  background-color: transparent;
+  border: none;
+  color: rgb(228, 228, 231);
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  width: 100%;
+  text-align: left;
+}
+
+.file-menu-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.file-menu-item:active {
+  transform: scale(0.98);
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.file-menu-item svg {
+  flex-shrink: 0;
+  color: rgb(161, 161, 170);
+}
+
+.file-menu-item span {
+  flex: 1;
+}
+
+/* Drag & Drop Overlay */
+.drag-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(9, 9, 11, 0.95);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.drag-overlay-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  color: rgb(228, 228, 231);
+  pointer-events: none;
+}
+
+.drag-overlay-content svg {
+  color: rgb(96, 165, 250);
+  animation: bounce 1s ease-in-out infinite;
+}
+
+.drag-overlay-content p {
+  font-size: 1.25rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Latest Child Memo Preview */
+.latest-child-preview {
+  margin-top: 0;
+  margin-bottom: 0.2rem;
+  padding-left: 0.2cm;
+  font-size: 0.8125rem;
+  color: rgb(161, 161, 170);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-height: 2cm; /* 최대 2cm */
+  flex: 0 1 auto;
+  max-width: 60%;
+}
+
+/* Memo Image Display */
+.memo-image-container {
+  margin-bottom: 0.75rem;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.memo-image {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  display: block;
+  border-radius: 0.5rem;
+}
+
+/* Memo File Info */
+.memo-file-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 0.5rem;
+  margin-bottom: 0.75rem;
+  color: rgb(228, 228, 231);
+  font-size: 0.875rem;
+}
+
+.memo-file-info svg {
+  flex-shrink: 0;
+  color: rgb(161, 161, 170);
+}
+
+.memo-file-download {
+  margin-left: auto;
+  color: rgb(96, 165, 250);
+  text-decoration: none;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  transition: all 0.15s ease;
+}
+
+.memo-file-download:hover {
+  background-color: rgba(96, 165, 250, 0.1);
+  color: rgb(147, 197, 253);
+}
+
+.memo-input {
+  flex: 1;
+  background-color: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  font-size: 0.875rem;
+  font-family: inherit;
+  font-weight: 500;
+  padding: 0;
+  margin-left: 0.125rem;
+}
+
+.memo-input::placeholder {
+  color: rgb(113, 113, 122);
+}
+
+.memo-input:disabled {
+  opacity: 0.5;
+}
+
+.send-button {
+  background-color: white;
+  color: black;
+  border: none;
+  border-radius: 50%;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+  margin-left: 0.5rem;
+}
+
+.send-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.send-button:not(:disabled):hover {
+  transform: scale(1.05);
+}
+
+.send-button:not(:disabled):active {
+  transform: scale(0.95);
+}
+
+.send-button svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Selection Menu */
+.selection-menu {
+  background-color: rgba(24, 24, 27, 0.95);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem;
+  padding: 0.375rem;
+  display: flex;
+  gap: 0.25rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  animation: menuFadeIn 0.15s ease-out;
+}
+
+/* Selection Slider */
+.selection-slider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  outline: none;
+  transition: opacity .2s;
+  opacity: 0.7;
+}
+
+.selection-slider:hover {
+  opacity: 1;
+}
+
+.selection-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--primary);
+  cursor: pointer;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.selection-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--primary);
+  cursor: pointer;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Long Press Menu */
+.long-press-menu {
+  display: flex;
+  gap: 1rem;
+  background-color: rgba(24, 24, 27, 0.9);
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  animation: slideDown 0.2s ease-out;
+}
+
+.long-press-menu button {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: rgb(228, 228, 231);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.long-press-menu button:hover {
+  color: rgb(96, 165, 250);
+  transform: scale(1.1);
+}
+
+.long-press-menu button:active {
+  transform: scale(0.95);
+}
+
+/* Selection Handle */
+.selection-handle {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgb(59, 130, 246);
+  border: 3px solid white;
+  cursor: grab;
+  z-index: 9999;
+  pointer-events: auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(59, 130, 246, 0.3);
+  transition: transform 0.1s ease;
+  margin-left: -12px;
+  margin-top: -12px;
+}
+
+.selection-handle:hover {
+  background: rgb(96, 165, 250);
+  transform: scale(1.2);
+  box-shadow: 0 6px 16px rgba(96, 165, 250, 0.6), 0 0 0 3px rgba(96, 165, 250, 0.4);
+}
+
+.selection-handle:active {
+  cursor: grabbing;
+  transform: scale(1.1);
+  background: rgb(37, 99, 235);
+}
+
+/* Selection Handle - Start (상단) */
+.selection-handle.start {
+  background: rgb(34, 197, 94);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(34, 197, 94, 0.3);
+}
+
+.selection-handle.start:hover {
+  background: rgb(74, 222, 128);
+  box-shadow: 0 6px 16px rgba(74, 222, 128, 0.6), 0 0 0 3px rgba(74, 222, 128, 0.4);
+}
+
+/* Selection Handle - End (하단) */
+.selection-handle.end {
+  background: rgb(249, 115, 22);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(249, 115, 22, 0.3);
+}
+
+.selection-handle.end:hover {
+  background: rgb(251, 146, 60);
+  box-shadow: 0 6px 16px rgba(251, 146, 60, 0.6), 0 0 0 3px rgba(251, 146, 60, 0.4);
+}
+
+/* 드래그 중인 상태 */
+body.dragging-selection {
+  user-select: none;
+  cursor: grabbing !important;
+}
+
+body.dragging-selection * {
+  cursor: grabbing !important;
+}
+
+/* 선택된 텍스트 하이라이트 */
+.memo-content::selection {
+  background-color: rgba(96, 165, 250, 0.3);
+  color: inherit;
+}
+
+@keyframes menuFadeIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -100%) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -100%) scale(1);
+  }
+}
+
+.menu-button {
+  background-color: transparent;
+  border: none;
+  color: rgb(228, 228, 231);
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.menu-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.menu-button:active {
+  transform: scale(0.95);
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.menu-button svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* Text Selection Styling */
+::selection {
+  background-color: rgba(147, 197, 253, 0.3);
+  color: inherit;
+}
+
+::-moz-selection {
+  background-color: rgba(147, 197, 253, 0.3);
+  color: inherit;
+}
+
+/* 키보드 등장 시 레이아웃 조정 */
+.app-container.keyboard-visible .memo-normal-section {
+  padding-bottom: 22rem; /* 키보드 높이만큼 패딩 증가 */
+}
+
+.app-container.keyboard-visible .memo-room-section {
+
+  height: auto; /* 메모룸 높이 유지 */
+
+  min-height: auto;
+
+  max-height: auto;
+
+}
+
+
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+  .header-title-text {
+
+    font-size: 1.125rem;
+
+  }
+
+  .header-back-button svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .tab-list {
+    padding: 0 1rem;
+  }
+
+  .tab-item {
+    font-size: 0.8125rem;
+    padding: 0.875rem 0;
+  }
+
+  .tab-indicator {
+    left: 1rem;
+    width: calc((100% - 2rem) / 3);
+  }
+
+  .memo-room-section {
+    padding: 0;
+  }
+
+  .memo-room-fixed-border {
+    padding: 0;
+  }
+
+  .memo-room-options-button {
+    right: 1rem;
+  }
+
+  .memo-room-options-menu {
+    padding: 0.75rem 1rem;
+  }
+
+  .memo-room-scroll-content {
+    padding: 1.4rem 1rem;
+    scroll-padding-left: 1rem;
+  }
+
+  .memo-normal-section {
+    padding: 1rem;
+    padding-bottom: 6.5rem;
+  }
+
+  .memo-input-form {
+    padding: 0.75rem 1rem;
+    padding-bottom: 1rem;
+  }
+
+  .fab {
+    bottom: 0.5rem;
+    left: 0.5rem;
+    width: 3.3rem;
+    height: 3.3rem;
+  }
+
+  .fab svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .memo-bubble {
+    padding: 0.625rem;
+  }
+
+  .selection-menu {
+    padding: 0.25rem;
+  }
+
+  .menu-button {
+    padding: 0.375rem 0.5rem;
+    font-size: 0.6875rem;
+  }
+
+  .menu-button svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* 모바일에서 옵션 버튼 항상 표시 */
+  .memo-options-button {
+    opacity: 1;
+  }
+
+  /* 모바일에서 헤더 입력 너비 조정 */
+  .header-title-input-wrapper {
+    max-width: 280px;
+  }
+
+  .header-title-input {
+    font-size: 1.125rem;
+    padding: 0.5rem 2.75rem 0.5rem 0.75rem;
+  }
+
+  .header-title-save-icon {
+    padding: 0.375rem;
+  }
+
+  .header-title-save-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .header-edit-icon-button {
+    padding: 0.375rem;
+  }
+
+  .header-edit-icon-button svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* 모바일에서 메뉴 버튼 텍스트 숨기기 */
+  .memo-options-item-horizontal {
+    padding: 0.625rem 0.5rem;
+    gap: 0.375rem;
+  }
+
+  .memo-options-item-horizontal span {
+    font-size: 0.6875rem;
+  }
+
+  /* 모바일 모달 스타일 */
+  .modal-content {
+    padding: 1.25rem;
+    max-width: 90%;
+  }
+
+  .modal-header h3 {
+    font-size: 1rem;
+  }
+
+  .modal-message {
+    font-size: 0.8125rem;
+  }
+
+  .modal-button {
+    padding: 0.5rem 1rem;
+    font-size: 0.8125rem;
+    min-width: 70px;
+  }
+}
+
+.create-room-fab {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: #2563eb; /* Blue */
+  color: white;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: all 0.2s ease-out;
+  z-index: 100;
+}
+
+.create-room-fab:hover {
+  background-color: #1d4ed8; /* Darker Blue */
+  transform: scale(1.05);
+}
+
+.create-room-fab:active {
+  transform: scale(0.95);
+}
+
+/* Header Pin Button */
+.header-pin-button {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgb(228, 228, 231);
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.header-pin-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: rgb(228, 228, 231);
+}
+
+.header-pin-button.active {
+  color: rgb(96, 165, 250);
+}
+
+.header-pin-button:active {
+  transform: scale(0.95);
+}
+
+/* Paste Button */
+.paste-button {
+  background-color: rgba(96, 165, 250, 0.1);
+  border: 1px solid rgba(96, 165, 250, 0.3);
+  color: rgb(96, 165, 250);
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+  margin-right: 0.5rem;
+  animation: slideIn 0.2s ease-out;
+}
+
+.paste-button:hover {
+  background-color: rgba(96, 165, 250, 0.2);
+  border-color: rgba(96, 165, 250, 0.5);
+  transform: scale(1.05);
+}
+
+.paste-button:active {
+  transform: scale(0.95);
+}
+
+/* FAB */
+.fab {
+  position: fixed;
+  bottom: 1rem;
+  left: 1rem;
+  width: 3.8rem;
+  height: 3.8rem;
+  border-radius: 50%;
+  background-color: transparent;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 100;
+  box-sizing: border-box;
+  padding: 0;
+}
+
+.fab svg {
+  flex-shrink: 0;
+}
+
+
+.fab:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.fab:active {
+  transform: scale(0.95);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: #1a1a1a;
+  padding: 2rem;
+  border-radius: 8px;
+  border: 1px solid #4f4f4f;
+  width: 90%;
+  max-width: 400px;
+}
+
+.modal-input {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 4px;
+  border: 1px solid #4f4f4f;
+  background-color: #2a2a2a;
+  color: white;
+  margin-bottom: 1rem;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.modal-button {
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+}
+
+.modal-button.primary {
+  background-color: #3b82f6;
+  color: white;
+}
