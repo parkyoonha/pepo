@@ -514,7 +514,7 @@ function App() {
             ) : (
               <div className="header-title-display">
                 <h1 className="header-title-text">
-                  {currentMemo ? (currentMemo.room_title || currentMemo.content) : 'My Library'}
+                  {currentMemo ? (currentMemo.room_title || currentMemo.content) : 'pepo'}
                 </h1>
                 {currentMemo && (
                   <button onClick={handleEditTitle} className="header-edit-icon-button">
