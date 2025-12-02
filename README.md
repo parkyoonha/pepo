@@ -39,7 +39,9 @@ pepo/
 
 ### 2. 데이터베이스 테이블 생성
 
-Supabase 대시보드의 SQL Editor에서 다음 쿼리를 실행하세요:
+Supabase 대시보드의 **SQL Editor**에서 `supabase-setup.sql` 파일의 내용을 복사하여 실행하세요.
+
+또는 아래 쿼리를 직접 실행:
 
 ```sql
 -- memos 테이블 생성 (계층 구조 지원)
@@ -58,7 +60,49 @@ CREATE INDEX memos_created_at_idx ON memos(created_at DESC);
 CREATE INDEX memos_parent_id_idx ON memos(parent_id);
 ```
 
-### 3. 실시간 기능 활성화
+### 3. Storage 버킷 및 정책 설정 ⚠️ 중요!
+
+**파일 및 이미지 업로드 기능을 사용하려면 반드시 이 단계를 완료해야 합니다.**
+
+Supabase 대시보드의 **SQL Editor**에서 `supabase-storage-setup.sql` 파일의 내용을 복사하여 실행하세요.
+
+또는 아래 쿼리를 직접 실행:
+
+```sql
+-- Storage 버킷 생성
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('memo-files', 'memo-files', true)
+ON CONFLICT (id) DO NOTHING;
+
+-- Storage 정책 설정 (개발 환경 - 모든 사용자가 업로드/읽기 가능)
+CREATE POLICY "Allow public uploads"
+ON storage.objects FOR INSERT
+TO public
+WITH CHECK (bucket_id = 'memo-files');
+
+CREATE POLICY "Allow public reads"
+ON storage.objects FOR SELECT
+TO public
+USING (bucket_id = 'memo-files');
+
+CREATE POLICY "Allow users to update their own files"
+ON storage.objects FOR UPDATE
+TO public
+USING (bucket_id = 'memo-files');
+
+CREATE POLICY "Allow users to delete their own files"
+ON storage.objects FOR DELETE
+TO public
+USING (bucket_id = 'memo-files');
+```
+
+**또는 개발 환경에서 간단하게 RLS 비활성화:**
+
+```sql
+ALTER TABLE storage.objects DISABLE ROW LEVEL SECURITY;
+```
+
+### 4. 실시간 기능 활성화
 
 Supabase 대시보드에서:
 1. Database > Replication 메뉴로 이동
@@ -71,7 +115,7 @@ Supabase 대시보드에서:
 ALTER PUBLICATION supabase_realtime ADD TABLE memos;
 ```
 
-### 4. Row Level Security (RLS) 설정 (선택사항)
+### 5. Row Level Security (RLS) 설정 (선택사항)
 
 데모 목적이라면 RLS를 비활성화하거나, 모든 작업을 허용하는 정책을 추가하세요:
 
