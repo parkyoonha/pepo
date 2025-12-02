@@ -196,7 +196,7 @@ const MemoInputForm = ({ onSubmit }) => {
       )}
 
       <div className="max-w-2xl mx-auto relative group">
-        {/* 디버그 정보 (개발용) */}
+        {/* 디버그 정보 (개발용) - 숨김 처리 */}
         <div style={{
           position: 'fixed',
           top: '10px',
@@ -207,7 +207,8 @@ const MemoInputForm = ({ onSubmit }) => {
           borderRadius: '8px',
           fontSize: '11px',
           zIndex: 9999,
-          fontFamily: 'monospace'
+          fontFamily: 'monospace',
+          display: 'none'
         }}>
           {isMobileDevice ? '📱 모바일 모드' : '💻 데스크톱 모드'}
         </div>
